@@ -172,3 +172,43 @@ input,select,textarea { font:inherit; }.document-filter select,.table-card selec
 .startup-directory { list-style:none; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
 .startup-directory a { display:block; padding:22px; border:1px solid var(--border); border-radius:14px; background:white; color:var(--purple); font-weight:650; text-decoration:none; }
 .startup-directory a:hover { border-color:var(--purple); }
+
+/* Tipografia e superficies da area de trabalho */
+body:not(.landing) {
+    font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+}
+body:not(.landing) .shell { background: var(--background); }
+.documents-page h1, .auth-panel h1, .documents-page h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+.documents-page h1, .auth-panel h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.documents-page h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+body:not(.landing) .button { border-radius: 12px; }
+body:not(.landing) .button:not(.secondary):not(.danger) { background: var(--purple); }
+.auth-panel h1 { text-align: center; }
+.document-form, .table-card, .document-filter, .next-step, .stats article, .startup-directory a {
+    min-width: 0;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 6px 24px rgba(52, 32, 78, .04);
+}
+.document-form { padding: clamp(18px, 3vw, 32px); }
+.document-form input, .document-form select, .document-form textarea, .document-form fieldset {
+    min-width: 0;
+    max-width: 100%;
+}
+.document-form fieldset { padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.documents-page th { background: var(--surface-light); color: var(--text); }
+.documents-page td, .startup-directory a { overflow-wrap: break-word; }
+.document-form select:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+@media (max-width: 600px) {
+    .document-filter div, .detail-card p { flex-wrap: wrap; }
+    .document-filter input { min-width: 0; width: 100%; }
+    .documents-page .page-heading { align-items: stretch; }
+    .documents-page .heading-actions, .document-actions { row-gap: 10px; }
+}

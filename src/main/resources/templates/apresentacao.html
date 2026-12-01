@@ -1,13 +1,33 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Documentos para startups | New Life</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body class="public-page"><header th:replace="~{navegacao :: publico}"></header>
-<main class="container"><section class="cover">
-<div class="cover-copy"><h1>Os documentos da sua startup, <em>em um só lugar.</em></h1>
-<p>Organize PDFs por startup, acompanhe cada revisão e consulte o histórico de versões e análises.</p>
-<a class="button prominent" th:href="@{/criar-conta}">Criar minha conta <span aria-hidden="true">↗</span></a>
-</div>
-<div class="artboard" aria-hidden="true"><div class="orb"></div><div class="sheet back"></div><div class="sheet middle"></div><div class="sheet front"><span class="sheet-mark">NL.</span><div class="sheet-rule"></div><div class="sheet-rule short"></div><div class="sheet-seal">✓</div></div></div>
-</section><section class="capabilities" aria-label="Recursos da plataforma">
-<article><h2>Documentos por startup</h2><p>Encontre arquivos por nome, categoria ou responsável.</p></article>
-<article><h2>Revisões e versões</h2><p>Veja quem comentou, alterou o status ou enviou um novo PDF.</p></article>
-<article><h2>Análises do Gemini</h2><p>Consulte o parecer associado a cada versão analisada.</p></article>
-</section></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentos para startups | New Life</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/apresentacao.css}">
+</head>
+<body class="landing">
+<header th:replace="~{navegacao :: publico}"></header>
+<main>
+    <section class="intro">
+        <h1>um espaço para<br>sua <em>startup</em> crescer.</h1>
+        <p>Reúna os documentos da equipe e acompanhe cada revisão. <br>Analise seus PDFs com o Gemini, da primeira versão à última.</p>
+        <div class="actions"><a class="join" th:href="@{/criar-conta}">Criar minha conta <span aria-hidden="true">→</span></a><a href="#recursos">Explorar recursos</a></div>
+    </section>
+    <section id="recursos" class="showcase" aria-label="Explore uma demonstração do New Life">
+        <fieldset><legend>Conheça o espaço da equipe</legend>
+            <input type="radio" name="recurso" id="docs" checked><label for="docs">Documentos</label>
+            <input type="radio" name="recurso" id="versoes"><label for="versoes">Versões</label>
+            <input type="radio" name="recurso" id="analises"><label for="analises">Análises</label>
+            <div class="stage"><div class="window">
+                <div class="bar"><span>New Life</span><span>Prévia do painel</span></div>
+                <div class="pane docs"><small>Documentos da startup</small><h2>Documentos</h2><p>Arquivos compartilhados com a sua equipe.</p><ul><li>Plano de negócios <b>Em análise</b></li><li>Apresentação da startup <b>Aprovado</b></li></ul></div>
+                <div class="pane versoes"><small>Plano de negócios</small><h2>Histórico de versões</h2><p>Acompanhe as revisões do mesmo documento.</p><ul><li>Plano revisado.pdf <b>Versão 2</b></li><li>Plano inicial.pdf <b>Versão 1</b></li></ul></div>
+                <div class="pane analises"><small>Plano de negócios · Versão 1</small><h2>Análise do Gemini</h2><p>Consulte a leitura associada ao PDF enviado.</p><ul><li>Proposta de valor <b>Resumo</b></li><li>Detalhar os custos de aquisição <b>Ponto de atenção</b></li></ul></div>
+            </div></div>
+        </fieldset>
+    </section>
+</main>
+</body>
+</html>
