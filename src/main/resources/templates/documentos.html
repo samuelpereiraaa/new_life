@@ -66,6 +66,9 @@
                                 <td><span class="status" th:classappend="${documento.statusClass}" th:text="${documento.status}">Aprovado</span></td>
                                 <td>
                                     <div class="document-actions">
+                                        <a th:if="${documento.nomePdf != null}" class="button secondary" th:href="@{/documentos/{id}/arquivo(id=${documento.id},visualizar=true)}" target="_blank" rel="noopener">Ver PDF</a>
+                                        <a th:if="${documento.nomePdf != null}" class="button secondary" th:href="@{/documentos/{id}(id=${documento.id})} + '#analises'">Análise com Gemini</a>
+                                        <span th:unless="${documento.nomePdf != null}">Sem PDF anexado</span>
                                         <a class="button secondary" th:href="@{/documentos/{id}/editar(id=${documento.id})}">Editar</a>
                                         <form th:action="@{/documentos/{id}/excluir(id=${documento.id})}" method="post"
                                               onsubmit="return confirm('Deseja excluir este documento?')">

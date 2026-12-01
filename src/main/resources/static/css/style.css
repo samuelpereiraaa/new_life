@@ -22,7 +22,7 @@ button, input { font: inherit; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(8, 8, 10, .94); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
 .header-content { min-height: 76px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
-.brand-logo { width: 43px; height: 43px; position: relative; overflow: hidden; flex: 0 0 43px; border: 1px solid rgba(155, 108, 255, .5); border-radius: 13px; background: #0e0d14; }
+.brand-logo { width: 43px; height: 43px; position: relative; overflow: hidden; flex: 0 0 43px; background: transparent; }
 .brand-logo img { position: absolute; width: auto; height: 185%; max-width: none; top: -32%; left: 50%; display: block; transform: translateX(-50%); }
 .brand-name { display: flex; flex-direction: column; font-weight: 700; }
 .brand-name small { color: var(--muted); font-size: 9px; letter-spacing: 2px; }
@@ -212,3 +212,23 @@ body:not(.landing) .button:not(.secondary):not(.danger) { background: var(--purp
     .documents-page .page-heading { align-items: stretch; }
     .documents-page .heading-actions, .document-actions { row-gap: 10px; }
 }
+
+/* Isola o monograma violeta pela diferenca entre os canais azul e verde. */
+.brand-logo img {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='marca' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .44 0 0 0 0 .18 0 0 0 0 .91 0 -1.5 1.5 0 -.04'/%3E%3C/filter%3E%3C/svg%3E%23marca");
+}
+body:has(.workspace-nav), body.auth-page {
+    background: radial-gradient(ellipse at top right, #e8ddf6, transparent 42rem), var(--background);
+    min-height: 100vh;
+}
+body:not(.landing) .shell { background: transparent; }
+.documents-page .page-heading, .documents-page > h1:first-child {
+    padding-block: clamp(12px, 3vw, 36px);
+    border-bottom: 1px solid var(--border);
+}
+.documents-page h1 { max-width: none; }
+.documents-page .stats strong { font: 400 clamp(2.5rem, 5vw, 4rem)/1 Georgia, serif; }
+.documents-page .stats article { padding: clamp(18px, 3vw, 32px); }
+.documents-page .next-step h2, .documents-page .table-card h2 { color: #48296b; }
+.next-step .document-form { margin-block: 16px; box-shadow: none; background: var(--background); }
+.documents-page .table-link { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }

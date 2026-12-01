@@ -84,13 +84,14 @@ public class PageController {
     }
 
     @GetMapping("/documentos/{id}/arquivo")
-    public ResponseEntity<byte[]> baixar(@PathVariable Long id) {
+    public ResponseEntity<byte[]> baixar(@PathVariable Long id, @RequestParam(defaultValue = "false") boolean visualizar) {
         Documento documento = documentoService.buscarPorId(id, ator());
         if (documento == null || documento.getNomePdf() == null) {
             return ResponseEntity.notFound().build();
         }
+        var disposicao = visualizar ? ContentDisposition.inline() : ContentDisposition.attachment();
         return documentoService.buscarAnexo(id).map(anexo -> ResponseEntity.ok()
-                .header("Content-Disposition", ContentDisposition.attachment()
+                .header("Content-Disposition", disposicao
                         .filename(documento.getNomePdf(), StandardCharsets.UTF_8).build().toString())
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(anexo.getConteudo())).orElseGet(() -> ResponseEntity.notFound().build());
