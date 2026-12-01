@@ -22,7 +22,7 @@
                 <a class="button secondary" th:href="@{/documentos}">← Ver documentos</a>
             </div>
 
-            <p><a th:href="@{/cadastros}">Cadastrar startups, usuários, categorias e vínculos</a></p>
+            <p th:if="${admin}"><a th:href="@{/cadastros}">Cadastrar startups, usuários, categorias e vínculos</a></p>
             <p class="flash-message error" role="alert" th:if="${erro}" th:text="${erro}"></p>
             <p th:if="${#lists.isEmpty(startups)}">Para cadastrar documentos, <a th:href="@{/startups}">crie sua startup ou aceite um convite</a>.</p>
             <p th:if="${#lists.isEmpty(categorias)}">Uma categoria precisa ser cadastrada pelo administrador antes do primeiro documento.</p>
@@ -57,7 +57,7 @@
 
                 <fieldset>
                     <legend>Tags (opcional)</legend>
-                    <p th:if="${#lists.isEmpty(tags)}">Cadastre tags em <a th:href="@{/cadastros}">Cadastros auxiliares</a>.</p>
+                    <p th:if="${admin and #lists.isEmpty(tags)}">Cadastre tags em <a th:href="@{/cadastros}">Cadastros auxiliares</a>.</p>
                     <label th:each="tag : ${tags}" style="display: flex; gap: 8px; align-items: center">
                         <input type="checkbox" th:field="*{tagIds}" th:value="${tag.id}" style="width: auto">
                         <span th:text="${tag.nome}"></span>
