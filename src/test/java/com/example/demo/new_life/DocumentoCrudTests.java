@@ -45,7 +45,7 @@ class DocumentoCrudTests {
         }
         // Limpa apenas o banco de testes selecionado pelo perfil test.
         for (String tabela : new String[]{"analise_pdf", "comentario", "documento_versao", "historico_status",
-                "documento_tag", "tag", "documento", "startup_usuario", "categoria", "usuario", "startup"}) {
+                "documento_tag", "tag", "documento", "convite_startup", "startup_usuario", "categoria", "startup", "usuario"}) {
             jdbc.update("DELETE FROM " + tabela);
         }
         jdbc.update("insert into usuario(nome,email,senha_hash) values('Admin','admin@teste.local',?)",

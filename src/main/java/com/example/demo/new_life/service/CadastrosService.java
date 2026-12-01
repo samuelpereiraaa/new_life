@@ -43,11 +43,11 @@ public class CadastrosService {
     public List<StartupUsuario> listarVinculos() { return vinculoRepository.findAll(); }
 
     @Transactional
-    public void cadastrarStartup(StartupForm form) {
+    public Startup cadastrarStartup(StartupForm form) {
         Startup startup = new Startup();
         startup.setNome(form.getNome().trim());
         startup.setCnpj(form.getCnpj() == null || form.getCnpj().isBlank() ? null : form.getCnpj().trim());
-        try { startupRepository.saveAndFlush(startup); }
+        try { return startupRepository.saveAndFlush(startup); }
         catch (DataIntegrityViolationException ex) {
             throw new RegraNegocioException("cnpj", "CNPJ já cadastrado.");
         }

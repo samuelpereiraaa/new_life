@@ -38,12 +38,6 @@ public class PageController {
         return "index";
     }
 
-    @GetMapping("/startups")
-    public String minhasStartups(Model model) {
-        model.addAttribute("startups", cadastrosService.startupsDoUsuario(ator()));
-        return "minhas-startups";
-    }
-
     @GetMapping("/documentos")
     public String documentos(@RequestParam(name = "termo", defaultValue = "") String busca,
             @RequestParam(defaultValue = "") String status, @RequestParam(required = false) Long startupId, Model model) {

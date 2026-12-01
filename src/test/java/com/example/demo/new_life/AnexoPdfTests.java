@@ -37,7 +37,7 @@ class AnexoPdfTests {
                 .param("_csrf", csrf).param("nome", "Nova conta").param("email", "nova@example.org").param("senha", "MinhaSenha123"))
                 .andExpect(redirectedUrl("/inicio")).andReturn().getRequest().getSession();
         mvc.perform(get("/startups").session(autenticada)).andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Peça ao administrador")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Criar minha startup")));
     }
 
     @Test

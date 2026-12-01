@@ -24,9 +24,8 @@
 
             <p><a th:href="@{/cadastros}">Cadastrar startups, usuários, categorias e vínculos</a></p>
             <p class="flash-message error" role="alert" th:if="${erro}" th:text="${erro}"></p>
-            <p th:if="${#lists.isEmpty(categorias) or #lists.isEmpty(startups) or #lists.isEmpty(usuarios)}">
-                Antes de cadastrar documentos, preencha os cadastros auxiliares e vincule um usuário à startup.
-            </p>
+            <p th:if="${#lists.isEmpty(startups)}">Para cadastrar documentos, <a th:href="@{/startups}">crie sua startup ou aceite um convite</a>.</p>
+            <p th:if="${#lists.isEmpty(categorias)}">Uma categoria precisa ser cadastrada pelo administrador antes do primeiro documento.</p>
             <form class="document-form" enctype="multipart/form-data"
                   th:action="${documentoId != null} ? @{/documentos/{id}/editar(id=${documentoId})} : @{/documentos}"
                   th:object="${documentoForm}" method="post">

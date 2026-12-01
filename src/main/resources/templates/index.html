@@ -6,9 +6,7 @@
 <article><a th:href="@{/startups}"><strong th:text="${totalStartups}">0</strong><span>Minhas startups</span></a></article>
 <article><a th:href="@{/documentos(status='Em análise')}"><strong th:text="${totalEmAnalise}">0</strong><span>Documentos em análise</span></a></article></div>
 <section th:if="${totalStartups == 0}" class="next-step"><h2>Primeiro acesso</h2>
-<p th:unless="${session.podeAdministrar}">Sua conta está pronta. Peça ao administrador para vincular seu e-mail à sua startup.</p>
-<p th:if="${session.podeAdministrar}">Cadastre uma startup e vincule sua conta para começar a enviar documentos.</p>
-<a class="button secondary" th:if="${session.podeAdministrar}" th:href="@{/cadastros}">Abrir administração</a></section>
+<a class="button" th:href="@{/startups}">Criar startup ou aceitar convite</a></section>
 <form th:if="${totalStartups > 0}" class="document-filter next-step" method="get" th:action="@{/documentos}"><label for="busca-painel">Buscar nos documentos</label>
 <div><input id="busca-painel" name="termo" type="search" placeholder="Nome, categoria ou responsável"><button class="button">Buscar</button></div></form>
 </main></body></html>
