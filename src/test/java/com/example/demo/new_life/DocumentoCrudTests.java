@@ -54,7 +54,10 @@ class DocumentoCrudTests {
         assertRedirect(post("/login", "email=admin%40teste.local&senha=Teste12345"), "/inicio");
         csrf = token(get("/inicio").body());
         assertTrue(get("/documentos").body().contains("Nenhum documento encontrado"));
-        assertTrue(get("/documentos/novo").body().contains("cadastros auxiliares"));
+        var novoDocumento = get("/documentos/novo");
+        assertEquals(200, novoDocumento.statusCode());
+        assertTrue(novoDocumento.body().contains("href=\"/startups\">crie sua startup ou aceite um convite</a>"),
+                "A tela de documentos deve orientar quem ainda precisa entrar em uma startup.");
         assertTrue(get("/cadastros").body().contains("Nenhum vínculo cadastrado"));
         var camposVazios = post("/documentos", "nome=+++&status=Invalido");
         assertEquals(200, camposVazios.statusCode());
