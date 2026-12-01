@@ -28,6 +28,7 @@ public class ControleSessao implements WebMvcConfigurer, HandlerInterceptor {
     public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) throws Exception {
         if (!(handler instanceof HandlerMethod metodo)
                 || !metodo.getBeanType().getPackageName().equals(ControleSessao.class.getPackageName())) return true;
+        if (metodo.getBeanType() == SaudeController.class && metodo.getMethod().getName().equals("verificar")) return true;
         if (metodo.getBeanType() == SessaoController.class && metodo.getMethod().getName().equals("apresentacao")) {
             res.setHeader("Cache-Control", "no-store");
             return true;
