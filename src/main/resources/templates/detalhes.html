@@ -57,21 +57,22 @@
                     <span th:text="|${h.statusAnterior ?: 'Inicial'} → ${h.statusNovo}|"></span>
                 </li></ul>
             </section>
-            <section class="table-card" id="comentarios">
-                <h2>Comentários</h2>
-                <p th:if="${comentarios.isEmpty()}">Nenhum comentário registrado.</p>
-                <article th:each="c : ${comentarios}">
-                    <strong th:text="${c.autor.nome}"></strong>
-                    <time th:text="${#temporals.format(c.criadoEm, 'dd/MM/yyyy HH:mm')}"></time>
-                    <p style="white-space: pre-wrap" th:text="${c.conteudo}"></p>
-                </article>
-                <p role="alert" th:if="${erroComentario}" th:text="${erroComentario}"></p>
+            <section class="table-card" id="comentarios" aria-labelledby="titulo-comentarios">
+                <h2 id="titulo-comentarios">Comentários <span class="comment-count" th:text="${#lists.size(comentarios)}">0</span></h2>
                 <form method="post" th:action="@{/documentos/{id}/comentarios(id=${documento.id})}">
-                <input type="hidden" name="_csrf" th:value="${session.csrf}">
-                    <label for="texto">Comentário</label>
-                    <textarea id="texto" name="texto" maxlength="4000" required th:text="${texto}"></textarea>
-                    <button class="button" type="submit">Adicionar comentário</button>
+                    <input type="hidden" name="_csrf" th:value="${session.csrf}">
+                    <label for="texto">Novo comentário</label>
+                    <textarea id="texto" name="texto" rows="3" maxlength="4000" required
+                              placeholder="Escreva sobre este documento…" th:text="${texto}"></textarea>
+                    <p class="mensagem-erro" role="alert" th:if="${erroComentario}" th:text="${erroComentario}"></p>
+                    <button class="button" type="submit">Publicar comentário</button>
                 </form>
+                <article class="comment-entry" th:each="c : ${comentarios}">
+                    <header><strong th:text="${c.autor.nome}"></strong>
+                        <time th:text="${#temporals.format(c.criadoEm, 'dd/MM/yyyy HH:mm')}"></time>
+                    </header>
+                    <p th:text="${c.conteudo}"></p>
+                </article>
             </section>
             <section class="table-card">
                 <h2>Versões anteriores do PDF</h2>
