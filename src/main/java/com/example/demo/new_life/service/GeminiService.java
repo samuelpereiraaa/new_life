@@ -53,7 +53,7 @@ public class GeminiService {
                 var candidato = resposta.candidates().get(0);
                 if ("STOP".equals(candidato.finishReason()) && candidato.content() != null && candidato.content().parts() != null) {
                     String texto = candidato.content().parts().stream()
-                            .filter(p -> !p.thought() && p.text() != null)
+                            .filter(p -> !Boolean.TRUE.equals(p.thought()) && p.text() != null)
                             .map(Parte::text).collect(Collectors.joining("\n")).strip();
                     if (!texto.isEmpty()) return texto;
                 }
@@ -75,5 +75,5 @@ public class GeminiService {
     record Resposta(List<Candidato> candidates) {}
     record Candidato(String finishReason, Conteudo content) {}
     record Conteudo(List<Parte> parts) {}
-    record Parte(String text, boolean thought) {}
+    record Parte(String text, Boolean thought) {}
 }
