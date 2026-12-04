@@ -244,3 +244,69 @@ body:not(.landing) .shell { background: transparent; }
 @media (max-width: 600px) {
     #comentarios button { justify-self: stretch; }
 }
+
+#comentarios h2 { display: flex; align-items: center; gap: 12px; }
+.comment-count {
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--surface-light);
+    color: var(--purple);
+    font: 600 .85rem/1.5 "Segoe UI", sans-serif;
+    letter-spacing: normal;
+}
+#comentarios form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(14px, 2vw, 24px);
+    border-radius: 14px;
+    background: var(--background);
+}
+#comentarios label { font-weight: 600; }
+#comentarios textarea { font: inherit; line-height: 1.5; }
+.comment-entry { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.comment-entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.comment-entry time { font-size: .82rem; color: var(--muted); }
+.comment-entry p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.startup-forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 18px;
+    margin-block: 24px;
+}
+.startup-forms .document-form, .table-grid .document-form {
+    max-width: none;
+    align-content: start;
+}
+.document-form {
+    grid-template-columns: minmax(0, 1fr);
+}
+.document-form label, .document-filter label {
+    font-weight: 600;
+    color: var(--text);
+}
+.document-form input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+.document-form select, .document-filter select {
+    width: 100%;
+    min-height: 44px;
+    background-color: var(--background);
+}
+.document-form label > input:not([type="checkbox"], [type="radio"]) {
+    display: block;
+    margin-top: 6px;
+}
+.document-form h2 { margin-bottom: 4px; color: #48296b; }
+.document-filter { padding: clamp(16px, 3vw, 28px); }
+.document-filter select { margin-bottom: 14px; }
+.documents-page .stats article { border-top: 3px solid var(--purple); }
+#analises details {
+    padding: 12px 16px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: var(--background);
+    overflow-wrap: anywhere;
+}
+#analises summary { cursor: pointer; font-weight: 600; color: var(--purple); }
+@media (max-width: 600px) {
+    .document-form .button { width: 100%; }
+    .document-filter div { flex-direction: column; }
+    .document-filter input { max-width: none; }
+}

@@ -21,6 +21,7 @@
         <button class="button">Gerar convite</button>
     </form>
 </section>
+<div class="startup-forms">
 <form class="document-form" method="post" th:action="@{/startups}">
     <h2>Criar minha startup</h2>
     <input type="hidden" name="_csrf" th:value="${csrf}">
@@ -33,4 +34,5 @@
     <label for="codigo">Código recebido por e-mail</label><input id="codigo" name="codigo" required maxlength="36">
     <button class="button">Aceitar convite</button>
 </form>
+</div>
 </main></body></html>
