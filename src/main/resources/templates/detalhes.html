@@ -8,20 +8,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
-<body>
-    <header class="site-header">
-        <div class="container header-content">
-            <a class="brand" th:href="@{/}" aria-label="Ir para o início">
-                <span class="brand-logo"><img th:src="@{/img/newlife-logo-dark.png}" alt=""></span>
-                <span class="brand-name">New Life <small>STARTUP DOCS</small></span>
-            </a>
-            <nav class="main-nav" aria-label="Navegação principal">
-                <a class="nav-link" th:href="@{/}">Início</a>
-                <a class="nav-link active" th:href="@{/documentos}">Documentos</a>
-                <a class="nav-link" th:href="@{/documentos/novo}">Novo documento</a>
-            </nav>
-        </div>
-    </header>
+<body><header th:replace="~{navegacao :: painel('documentos')}"></header>
+
 
     <main>
         <section class="container documents-page" aria-labelledby="detailTitle">
@@ -36,21 +24,79 @@
 
             <div class="table-card detail-card">
                 <p><strong>ID</strong><span th:text="${documento.id}">1</span></p>
-                <p><strong>Categoria</strong><span th:text="${documento.categoria}">Financeiro</span></p>
-                <p><strong>Responsável</strong><span th:text="${documento.responsavel}">Marina</span></p>
+                <p><strong>Startup</strong><span th:text="${documento.startup.nome}">Startup</span></p>
+                <p><strong>Categoria</strong><span th:text="${documento.categoria.nome}">Financeiro</span></p>
+                <p><strong>Responsável</strong><span th:text="${documento.responsavel.usuario.nome}">Marina</span></p>
                 <p><strong>Status</strong><span class="status" th:classappend="${documento.statusClass}" th:text="${documento.status}">Aprovado</span></p>
             </div>
+            <div class="table-card">
+                <h2>Tags</h2>
+                <p th:if="${#sets.isEmpty(documento.tags)}">Nenhuma tag vinculada.</p>
+                <ul><li th:each="tag : ${documento.tags}" th:text="${tag.nome}"></li></ul>
+            </div>
+            <section id="analises" class="table-card" th:if="${documento.nomePdf != null}">
+                <h2>Análise da startup</h2>
+                <p th:text="|PDF atual · ${autorPdf}|"></p>
+                <p>Ao solicitar a análise, o PDF será enviado ao Google Gemini.</p>
+                <form method="post" th:action="@{/documentos/{id}/analise(id=${documento.id})}"
+                      onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Analisando…'">
+                <input type="hidden" name="_csrf" th:value="${session.csrf}">
+                    <button class="button" type="submit">Analisar documento com Gemini</button>
+                </form>
+                <details th:each="a : ${analises}">
+                    <summary th:text="|${#temporals.format(a.data, 'dd/MM/yyyy HH:mm')} · ${a.nome} · Versão ${a.versao}|"></summary>
+                    <p style="white-space: pre-wrap" th:text="${a.resultado}"></p>
+                </details>
+            </section>
+            <p role="alert" th:if="${erroAnalise}" th:text="${erroAnalise}"></p>
+            <section class="table-card">
+                <h2>Histórico de status</h2>
+                <p th:if="${historico.isEmpty()}">Nenhuma mudança registrada.</p>
+                <ul><li th:each="h : ${historico}">
+                    <span th:text="${h.alteradoPor?.nome ?: 'Autoria não registrada'}"></span> · <time th:text="${#temporals.format(h.alteradoEm, 'dd/MM/yyyy HH:mm')}"></time>
+                    <span th:text="|${h.statusAnterior ?: 'Inicial'} → ${h.statusNovo}|"></span>
+                </li></ul>
+            </section>
+            <section class="table-card" id="comentarios">
+                <h2>Comentários</h2>
+                <p th:if="${comentarios.isEmpty()}">Nenhum comentário registrado.</p>
+                <article th:each="c : ${comentarios}">
+                    <strong th:text="${c.autor.nome}"></strong>
+                    <time th:text="${#temporals.format(c.criadoEm, 'dd/MM/yyyy HH:mm')}"></time>
+                    <p style="white-space: pre-wrap" th:text="${c.conteudo}"></p>
+                </article>
+                <p role="alert" th:if="${erroComentario}" th:text="${erroComentario}"></p>
+                <form method="post" th:action="@{/documentos/{id}/comentarios(id=${documento.id})}">
+                <input type="hidden" name="_csrf" th:value="${session.csrf}">
+                    <label for="texto">Comentário</label>
+                    <textarea id="texto" name="texto" maxlength="4000" required th:text="${texto}"></textarea>
+                    <button class="button" type="submit">Adicionar comentário</button>
+                </form>
+            </section>
+            <section class="table-card">
+                <h2>Versões anteriores do PDF</h2>
+                <p th:if="${versoes.isEmpty()}">Nenhuma versão anterior registrada.</p>
+                <ul><li th:each="v : ${versoes}">
+                    <span th:text="|Versão ${v.numeroVersao} · ${v.nomeArquivo}|"></span>
+                    <span th:text="${v.autor ?: 'Autoria não registrada'}"></span>
+                    <a th:if="${v.disponivel}" th:href="@{/documentos/{id}/versoes/{n}/arquivo(id=${documento.id},n=${v.numeroVersao})}">Baixar PDF</a>
+                    <span th:unless="${v.disponivel}">Arquivo indisponível</span>
+                </li></ul>
+            </section>
             <div class="document-actions">
                 <a class="button secondary" th:href="@{/documentos/{id}/editar(id=${documento.id})}">Editar</a>
+                <a class="button" th:if="${documento.nomePdf != null}" th:href="@{/documentos/{id}/arquivo(id=${documento.id})}" th:text="|Baixar PDF · ${documento.nomePdf}|"></a>
                 <form th:action="@{/documentos/{id}/excluir(id=${documento.id})}" method="post"
                       onsubmit="return confirm('Deseja excluir este documento?')">
+                <input type="hidden" name="_csrf" th:value="${session.csrf}">
                     <button class="button danger" type="submit">Excluir</button>
                 </form>
             </div>
         </section>
+
     </main>
 
-    <footer class="site-footer"><div class="container footer-content"><span>New Life · protótipo Spring Boot</span><span>ORGANIZE · ACOMPANHE · EVOLUA</span></div></footer>
+
 </body>
 
 </html>

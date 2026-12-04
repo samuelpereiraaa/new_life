@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Minhas startups | New Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{navegacao :: painel('startups')}"></header>
+<main class="container documents-page" id="startups">
+<h1>Minhas startups</h1>
+<p role="status" th:if="${aviso}" th:text="${aviso}"></p>
+<section class="next-step" th:if="${codigo}">
+    <h2>Enviar convite</h2>
+    <p>Envie o código para <strong th:text="${email}"></strong>. Ele vale por sete dias.</p>
+    <p><code th:text="${codigo}"></code></p>
+    <a class="button secondary" th:href="|mailto:${email}?subject=Convite%20New%20Life&amp;body=Entre%20no%20New%20Life%20com%20este%20email.%20Em%20Minhas%20startups%2C%20use%20o%20codigo%20${codigo}|">Abrir e-mail para envio</a>
+</section>
+<section class="next-step" th:each="startup : ${startups}">
+    <h2 th:text="${startup.nome}"></h2>
+    <a class="button secondary" th:href="@{/documentos(startupId=${startup.id})}">Ver documentos</a>
+    <form class="document-form" th:if="${fundadas.contains(startup.id)}" method="post" th:action="@{/startups/{id}/convites(id=${startup.id})}">
+        <input type="hidden" name="_csrf" th:value="${csrf}">
+        <label>E-mail do colaborador <input name="email" type="email" required maxlength="254"></label>
+        <button class="button">Gerar convite</button>
+    </form>
+</section>
+<form class="document-form" method="post" th:action="@{/startups}">
+    <h2>Criar minha startup</h2>
+    <input type="hidden" name="_csrf" th:value="${csrf}">
+    <label for="nome">Nome da startup</label><input id="nome" name="nome" required maxlength="150">
+    <button class="button">Criar startup</button>
+</form>
+<form class="document-form" method="post" th:action="@{/startups/aceitar}">
+    <h2>Entrar em uma startup</h2>
+    <input type="hidden" name="_csrf" th:value="${csrf}">
+    <label for="codigo">Código recebido por e-mail</label><input id="codigo" name="codigo" required maxlength="36">
+    <button class="button">Aceitar convite</button>
+</form>
+</main></body></html>
